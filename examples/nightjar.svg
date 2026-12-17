@@ -1,0 +1,15 @@
+<!-- Nightjar's wing feathers curve into vinyl grooves. Unpainted cutouts reveal the substrate. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Nightjar</title>
+  <g fill="#271735" fill-rule="evenodd">
+    <path d="M6.784 223.218L106.503 50.5A56 56 0 0 1 205 53.281L246 52L220 79V149
+             A81 81 0 0 1 74.2 197.6L64.316 201.356L105.658 129.75
+             A38.5 38.5 0 0 1 172.342 168.25L181.003 173.25
+             A48.5 48.5 0 0 0 96.997 124.75L49.524 206.977L36.211 212.036L89.2035 120.25
+             A57.5 57.5 0 0 1 188.7965 177.75L197.457 182.75
+             A67.5 67.5 0 0 0 80.543 115.25L21.419 217.657Z
+             M169 34Q171 50 188 53Q171 56 169 72Q167 56 150 53Q167 50 169 34Z
+             M165 149a26 26 0 1 0-52 0a26 26 0 1 0 52 0Z"/>
+    <circle cx="139" cy="149" r="8.5"/>
+  </g>
+</svg>

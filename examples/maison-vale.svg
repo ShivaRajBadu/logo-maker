@@ -1,0 +1,10 @@
+<!-- Maison Vale tailoring monogram. The V weaves behind the left stem of the M and over the right. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <title>Maison Vale</title>
+  <g fill="#691735">
+    <path d="M41 19H100L169 161L235 19H283V27C264 28 253 32 253 51V83L223 137V68L161 202H153L84 57V162C84 177 85 187 88 193V201H37V193C61 192 74 186 74 160V53C74 33 63 28 41 27Z"/>
+    <path d="M229 201L253 158V170C253 188 262 192 283 193V201Z"/>
+    <path d="M8 62H62V70C51 73 54 79 62 92V145L30 90C22 76 18 72 8 70Z"/>
+    <path d="M100 155L166 264L262 91C270 77 273 73 265 70V62H312V70C292 72 286 78 278 92L161 301H152L100 211Z"/>
+  </g>
+</svg>

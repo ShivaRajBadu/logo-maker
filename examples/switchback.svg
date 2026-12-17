@@ -1,0 +1,9 @@
+<!-- Two opposing hairpin turns form Switchback’s S. The clipped arrow tips leave both lanes open at icon size. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Switchback</title>
+  <path fill="#151921" transform="matrix(1 0 -.125 1 8 0)"
+    d="M43 11H104L115 22L93 44H67L78 33H43
+       A10 10 0 0 0 43 53H85A32 32 0 0 1 85 117
+       H24L13 106L35 84H61L50 95H85
+       A10 10 0 0 0 85 75H43A32 32 0 0 1 43 11Z"/>
+</svg>

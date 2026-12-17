@@ -1,0 +1,30 @@
+<!-- Diagram showing the design stages and the path from a failed size test back to drawing. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="206" viewBox="0 0 1080 206" role="img" aria-labelledby="process">
+  <title id="process">Brief, concepts, size tests, and export. Revise the drawing if a test fails.</title>
+  <rect width="1080" height="206" rx="16" fill="#f5f6f9"/>
+  <g fill="#fff" stroke="#c8cddb" stroke-width="1.5">
+    <rect x="26" y="26" width="214" height="98" rx="10"/>
+    <rect x="297" y="26" width="214" height="98" rx="10"/>
+    <rect x="568" y="26" width="214" height="98" rx="10"/>
+    <rect x="839" y="26" width="214" height="98" rx="10" fill="#1539ca" stroke="#1539ca"/>
+  </g>
+  <g fill="none" stroke="#526079" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M249 75H286M278 67L286 75L278 83M520 75H557M549 67L557 75L549 83M791 75H828M820 67L828 75L820 83"/>
+    <path d="M675 131V155Q675 171 659 171H604M476 171H420Q404 171 404 155V134M396 142L404 134L412 142" stroke="#1539ca"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial,Helvetica,sans-serif">
+    <g font-size="25" font-weight="bold" fill="#161e32">
+      <text x="133" y="68">Brief</text>
+      <text x="404" y="68">Concepts</text>
+      <text x="675" y="68">Tests</text>
+      <text x="946" y="68" fill="#fff">Export</text>
+    </g>
+    <g font-size="18" fill="#526079">
+      <text x="133" y="97">Name and use</text>
+      <text x="404" y="97">Shapes and type</text>
+      <text x="675" y="97">Size and contrast</text>
+      <text x="946" y="97" fill="#fff">Files and guide</text>
+      <text x="540" y="177" fill="#1539ca">Refine</text>
+    </g>
+  </g>
+</svg>
