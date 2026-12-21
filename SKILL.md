@@ -2,6 +2,7 @@
 name: logo-maker
 description: Create, refine or redesign original logos and production-ready logo systems. Use for custom wordmarks with hidden imagery, monograms, symbols, mascot logos, fair concept comparisons, raster-to-vector tracing of generated or supplied logos, and production kits with SVG masters, transparent PNGs, favicons, app and social icons and brand guidelines. Also use for focused logo critique or vector reconstruction. Skip routine placement of an existing logo.
 compatibility: Optional local helpers need Node.js 20.9+ with packages from scripts/package.json; outline.swift needs macOS. Illustrated concepts need a host image generation tool.
+license: MIT
 ---
 
 # Logo Maker
