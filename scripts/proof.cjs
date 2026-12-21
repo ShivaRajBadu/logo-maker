@@ -1,65 +1,16 @@
 #!/usr/bin/env node
 /**
  * Render a self-contained flat logo SVG into transparent PNGs and a visual proof.
+ * Prints a size report: the shapes and enclosed holes that survive at each small width.
  * A fresh output directory protects earlier drafts. Requires Node with sharp and sax.
  */
 'use strict'
 
 const fs = require('node:fs')
 const path = require('node:path')
-const sharp = require('sharp')
-const sax = require('sax')
+const { sharp, check, inspect, render, sizeReport, ladder, formatReport } = require('./lib/svg.cjs')
 
 const usage = 'Usage: node proof.cjs master.svg new-directory [width ...]'
-const shapes = new Set(['svg', 'g', 'title', 'desc', 'path', 'rect', 'circle',
-  'ellipse', 'line', 'polygon', 'polyline'])
-const attributes = new Set([
-  'xmlns', 'viewBox', 'width', 'height', 'id', 'role', 'aria-label', 'aria-labelledby',
-  'd', 'points', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry',
-  'transform', 'opacity', 'fill', 'fill-rule', 'fill-opacity', 'stroke', 'stroke-width',
-  'stroke-opacity', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit',
-  'stroke-dasharray', 'stroke-dashoffset', 'paint-order'
-])
-
-function check(ok, message) {
-  if (!ok) throw new Error(message)
-}
-
-// Limit the input to static artwork. Inspect decoded attributes before rasterization.
-function inspect(source) {
-  const parser = sax.parser(true, { strictEntities: true })
-  let root
-  parser.ondoctype = parser.onsgmldeclaration = () => { throw new Error('No DTDs allowed') }
-  parser.onprocessinginstruction = ({ name }) => check(name === 'xml', 'Unexpected instruction')
-  parser.onopentag = ({ name, attributes: attrs }) => {
-    check(shapes.has(name), 'Unsupported element <' + name + '>. Outline type and flatten effects first.')
-    check(root ? name !== 'svg' : name === 'svg', 'Expected one SVG root')
-    if (!root) root = attrs
-    for (const [key, value] of Object.entries(attrs)) {
-      check(attributes.has(key), 'Unsupported attribute ' + key)
-      if (key === 'xmlns') check(value === 'http://www.w3.org/2000/svg', 'Unexpected namespace')
-      if (key === 'fill' || key === 'stroke') {
-        check(/^(?:none|black|white|#[a-f0-9]{3}|#[a-f0-9]{6})$/i.test(value),
-          'Use flat hex paint, black, white or none')
-      }
-    }
-  }
-  parser.write(source).close()
-  const box = (root?.viewBox || '').trim().split(/[\s,]+/).map(Number)
-  const [, , w, h] = box
-  check(box.length === 4 && box.every(Number.isFinite) && w > 0 && h > 0, 'Invalid or missing viewBox')
-  for (const key of ['width', 'height']) {
-    if (key in root) check(Number(root[key]) > 0 && Number(root[key]) <= 16384, 'Use numeric SVG dimensions in range')
-  }
-  if (root.width && root.height) {
-    check(Math.abs(root.width / root.height / (w / h) - 1) < 0.01, 'Dimensions disagree with the viewBox')
-  }
-  return w / h
-}
-
-async function render(svg, width) {
-  return sharp(svg).resize({ width }).ensureAlpha().png().toBuffer()
-}
 
 // Alpha projections expose filled counters and areas that depend on two colors.
 async function silhouette(image, ink) {
@@ -132,22 +83,21 @@ async function proof(svg, ratio, widths) {
     <path d="M0 270H1200M0 540H1200" stroke="#818995" opacity=".4"/>
     <g font-family="sans-serif" font-size="13" letter-spacing="1">${labels.join('')}</g>
   </svg>`
-  return sharp(Buffer.from(sheet)).composite(layers).png().toBuffer()
+  return { sheet: await sharp(Buffer.from(sheet)).composite(layers).png().toBuffer(), sizes }
 }
 
 async function main([file, out, ...args]) {
-  if (file === '--help') return console.log(usage)
+  if (file === '--help' || file === '-h') return console.log(usage)
   check(file && out && /\.svg$/i.test(file), usage)
   check(!fs.existsSync(out), 'Choose a new output directory')
   check(fs.statSync(file).size <= 2 * 1024 * 1024, 'Expected a simple logo under 2 MiB')
   const svg = fs.readFileSync(file)
-  const ratio = inspect(svg.toString('utf8'))
-  check(ratio >= 0.25 && ratio <= 30, 'Expected a logo aspect ratio between 1:4 and 30:1')
+  const { ratio } = inspect(svg.toString('utf8'), path.basename(file))
   const widths = args.length ? [...new Set(args)].map(Number) : [1024]
   check(args.every(w => /^[1-9]\d{0,3}$/.test(w)) && widths.length <= 12 &&
     widths.every(w => w <= 4096 && w / ratio <= 4096 && w / ratio >= 1),
-    'Supply up to 12 integer widths yielding 1 to 4096 px per side')
-  const sheet = await proof(svg, ratio, widths)
+  'Supply up to 12 integer widths yielding 1 to 4096 px per side')
+  const { sheet, sizes } = await proof(svg, ratio, widths)
   const stem = path.parse(file).name
   const exports = []
   for (const width of widths) {
@@ -161,6 +111,7 @@ async function main([file, out, ...args]) {
     if (!alpha.includes(0)) console.warn(name, 'has no fully transparent pixels. Check the background.')
     exports.push({ name, png, info })
   }
+  const report = await sizeReport(svg, ratio, [...new Set([...ladder(ratio), ...sizes, ...widths.filter(w => w <= 512)])])
   fs.mkdirSync(out)
   for (const { name, png, info } of exports) {
     fs.writeFileSync(name, png, { flag: 'wx' })
@@ -169,6 +120,7 @@ async function main([file, out, ...args]) {
   const sheetFile = path.join(out, 'proof.png')
   fs.writeFileSync(sheetFile, sheet, { flag: 'wx' })
   console.log(sheetFile)
+  console.log(formatReport(report))
 }
 
 main(process.argv.slice(2)).catch(error => {

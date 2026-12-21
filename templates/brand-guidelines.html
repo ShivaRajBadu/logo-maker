@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{NAME}} brand guidelines</title>
+<style>
+  :root { --ink: #17181c; --muted: #5d6170; --line: #e3e4e8; --field: #f6f6f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+  main { max-width: 960px; margin: 0 auto; padding: 56px 32px 96px; }
+  header { padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+  header img { height: 96px; max-width: 100%; }
+  h1 { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 24px 0 0; }
+  h2 { font-size: 24px; margin: 56px 0 8px; }
+  p, li { max-width: 68ch; }
+  .muted { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
+  .version div { height: 160px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 24px; }
+  .version img { max-width: 100%; max-height: 100%; }
+  figure { margin: 0; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; display: grid; }
+  .clear { display: inline-block; margin-top: 16px; padding: calc(120px * {{CLEAR_RATIO}}); outline: 2px dashed #e0457b;
+    background: repeating-linear-gradient(45deg, #fdf0f4 0 6px, #fff 6px 12px); }
+  .clear img { display: block; height: 120px; background: #fff; }
+  .swatch div { height: 96px; border-radius: 8px; border: 1px solid var(--line); }
+  .swatch b { color: var(--ink); }
+  .dont { columns: 2; padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 16px; }
+  td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  code { font-size: 13px; }
+  @media print { main { padding: 0; } h2 { break-after: avoid; } .version, .swatch { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="{{PRIMARY}}" alt="{{NAME}} logo">
+    <h1>{{NAME}} · Brand guidelines</h1>
+  </header>
+
+  <h2>Logo versions</h2>
+  <p>Use the full-color primary logo wherever it has enough contrast. Use the white version on dark or busy fields and the one-ink black version for single-color printing, stamps and engraving. {{ICON_NOTE}}</p>
+  <div class="grid">
+{{VERSIONS}}
+  </div>
+
+  <h2>Clear space</h2>
+  <p>Keep at least {{CLEAR}}% of the logo's height empty on every side. The rule scales with the logo, so measure it from the logo itself rather than in fixed units. More space is always fine.</p>
+  <div class="clear"><img src="{{PRIMARY}}" alt="{{NAME}} logo with its clear space marked"></div>
+
+  <h2>Minimum size</h2>
+  <ul>
+{{SIZES}}
+  </ul>
+  <p class="muted">Screen sizes were measured by counting the separate shapes and enclosed holes that remain at each width. Check them by eye at 100% before you rely on them.</p>
+
+  <h2>Color</h2>
+  <p>Use these exact values. Contrast is measured against the light and dark preview fields. Graphics need at least 3:1 to stay distinguishable (WCAG 1.4.11). Get CMYK and spot-color matches from the printer's proof. They are not converted here.</p>
+  <div class="grid">
+{{SWATCHES}}
+  </div>
+
+  <h2>Typography</h2>
+  {{FONT}}
+
+  <h2>Misuse</h2>
+  <ul class="dont">
+    <li>Do not stretch, squash or rotate the logo.</li>
+    <li>Do not recolor it outside the approved versions.</li>
+    <li>Do not add shadows, outlines, glows or gradients.</li>
+    <li>Do not rearrange, resize or separate its parts.</li>
+    <li>Do not retype the name in another font.</li>
+    <li>Do not place it on a busy photo without the white or black version.</li>
+    <li>Do not enclose it in a shape that is not part of the design.</li>
+    <li>Do not use it smaller than the minimum size.</li>
+  </ul>
+
+  <h2>Files</h2>
+  <p>Use the SVG files for the web and as the master for any other format. Use PNG files where SVG is not accepted. Use <code>web/head.html</code> for the website icon tags.</p>
+  <table>
+{{FILES}}
+  </table>
+
+  <h2>Open items</h2>
+  {{WARNINGS}}
+</main>
+</body>
+</html>
