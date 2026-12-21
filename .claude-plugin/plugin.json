@@ -1,0 +1,11 @@
+{
+  "name": "logo-maker",
+  "displayName": "Logo Maker",
+  "version": "1.0.0",
+  "description": "AI logo design skill: original wordmarks, monograms and symbols without AI slop, fair comparisons, raster-to-SVG tracing, and verified production kits with favicons, app icons, social images and brand guidelines.",
+  "author": { "name": "Shiva Raj Badu", "url": "https://github.com/ShivaRajBadu" },
+  "homepage": "https://shivarajbadu.github.io/logo-maker/",
+  "repository": "https://github.com/ShivaRajBadu/logo-maker",
+  "license": "MIT",
+  "keywords": ["logo", "logo-design", "branding", "brand-kit", "favicon", "svg", "wordmark", "agent-skills"]
+}

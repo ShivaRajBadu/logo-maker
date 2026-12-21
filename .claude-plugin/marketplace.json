@@ -1,0 +1,14 @@
+{
+  "name": "logo-maker",
+  "description": "Logo Maker skill for Claude Code: original logos and verified production brand kits.",
+  "owner": { "name": "Shiva Raj Badu", "url": "https://github.com/ShivaRajBadu" },
+  "plugins": [
+    {
+      "name": "logo-maker",
+      "source": "./",
+      "description": "Design original logos without AI slop and build verified production kits: SVG masters, favicons, app icons, social images and brand guidelines.",
+      "category": "design",
+      "tags": ["logo", "branding", "favicon", "svg", "design"]
+    }
+  ]
+}
