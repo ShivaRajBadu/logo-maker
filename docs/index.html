@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo Maker: AI Logo Design Skill for Claude Code and Codex</title>
+<meta name="description" content="Free, open-source AI logo design skill for Claude Code and Codex. Original wordmarks, monograms and symbols with no AI slop, plus verified SVG, favicon, app icon and brand guideline kits.">
+<link rel="canonical" href="https://shivarajbadu.github.io/logo-maker/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#4a6cf7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Logo Maker">
+<meta property="og:title" content="Logo Maker: AI Logo Design Skill for Claude Code and Codex">
+<meta property="og:description" content="Original logos without AI slop, compared fairly and shipped as a verified production kit: SVG masters, favicons, app icons, social images and brand guidelines.">
+<meta property="og:url" content="https://shivarajbadu.github.io/logo-maker/">
+<meta property="og:image" content="https://shivarajbadu.github.io/logo-maker/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Maker title above six original logos: pool, Nightjar, SPROUT, Maison Vale, Fold and Switchback.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Logo Maker: AI Logo Design Skill for Claude Code and Codex">
+<meta name="twitter:description" content="Original logos without AI slop, plus verified SVG, favicon, app icon and brand guideline kits.">
+<meta name="twitter:image" content="https://shivarajbadu.github.io/logo-maker/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Logo Maker",
+      "description": "An open-source agent skill for Claude Code and Codex that designs original logos and builds verified production brand kits.",
+      "codeRepository": "https://github.com/ShivaRajBadu/logo-maker",
+      "url": "https://shivarajbadu.github.io/logo-maker/",
+      "license": "https://opensource.org/licenses/MIT",
+      "programmingLanguage": "JavaScript",
+      "keywords": "AI logo design, logo generator, Claude Code skill, Codex skill, brand kit, favicon generator, SVG logo",
+      "author": { "@type": "Person", "name": "Shiva Raj Badu", "url": "https://github.com/ShivaRajBadu" },
+      "image": "https://shivarajbadu.github.io/logo-maker/assets/og.png"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Logo Maker free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Logo Maker is open source under the MIT license. You need Claude Code or Codex to run it." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Logo Maker avoid generic AI logos?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Every concept must pass five tests before it is shown: a name swap, a one-sentence idea, effects off, no default industry tropes, and no generation artifacts. Rejected patterns are documented with before-and-after examples." }
+        },
+        {
+          "@type": "Question",
+          "name": "What files does the production kit include?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Color, black and white SVG masters, transparent PNGs, favicon.ico and icon.svg, Apple touch and PWA icons, iOS, Google Play and Android adaptive icons, an avatar, an Open Graph image, a brand guidelines page and a manifest with checksums." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can it turn a PNG logo into an SVG?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The trace helper converts a flat PNG, JPEG or WebP logo into a flat-color SVG, snaps to exact brand colors, and reports how closely the vector matches the source." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --ink: #17181c; --muted: #5d6170; --line: #e3e4e8; --field: #f6f4ef; --accent: #4a6cf7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
+  a { color: var(--accent); }
+  header, main, footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  nav a.brand { display: flex; gap: 10px; align-items: center; font-weight: 700; color: var(--ink); text-decoration: none; }
+  nav a.brand img { width: 28px; height: 28px; }
+  .hero { padding: 40px 0 24px; }
+  h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; }
+  h2 { font-size: 30px; margin: 72px 0 12px; letter-spacing: -0.01em; }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 46ch; margin: 0 0 28px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .button { display: inline-block; padding: 12px 20px; border-radius: 10px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; }
+  .button.secondary { background: var(--field); color: var(--ink); }
+  figure { margin: 24px 0 0; }
+  img { max-width: 100%; height: auto; display: block; border-radius: 12px; }
+  figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 20px; }
+  .card { background: var(--field); border-radius: 12px; padding: 20px; }
+  .card p { margin: 0; color: var(--muted); }
+  pre { background: #15171c; color: #e8e9ec; padding: 16px 18px; border-radius: 10px; overflow-x: auto; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 16px; }
+  th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  summary { font-weight: 600; cursor: pointer; }
+  footer { padding: 56px 24px 72px; color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28">Logo Maker</a>
+    <a href="https://github.com/ShivaRajBadu/logo-maker">GitHub</a>
+  </nav>
+  <section class="hero">
+    <h1>AI logo design for Claude Code and Codex, without the AI slop</h1>
+    <p class="lede">Logo Maker is a free, open-source agent skill. It designs original wordmarks, monograms and symbols, compares them fairly, and ships the chosen logo as a verified production kit.</p>
+    <div class="buttons">
+      <a class="button" href="#install">Install the skill</a>
+      <a class="button secondary" href="https://github.com/ShivaRajBadu/logo-maker">View on GitHub</a>
+    </div>
+    <figure>
+      <img src="assets/gallery.png" width="1800" height="770" alt="Six original logos made with the skill: pool, Nightjar, SPROUT, Maison Vale, Fold and Switchback.">
+      <figcaption>Six original logos for fictional briefs. Each one hides an idea in the name or the shape.</figcaption>
+    </figure>
+  </section>
+</header>
+
+<main>
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Finds an idea in the name</h3><p>The two o's in pool become swimming goggles. A seedling grows inside the O in SPROUT. Each concept starts from something only this business could claim.</p></div>
+      <div class="card"><h3>Compares options fairly</h3><p>Options appear at equal visual weight, reversed in one ink and at real pixel size, with a recommendation for the hardest placement.</p></div>
+      <div class="card"><h3>Ships production files</h3><p>SVG masters, transparent PNGs, favicons, PWA, iOS and Android icons, social images and a brand guidelines page. Every file is checked before it is written.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>No generic AI logos</h2>
+    <p>Ask a generator for a modern logo and you get the first cliché for the industry, dressed in gradients. Logo Maker rejects those before you see them. Every concept must pass a name swap, a one-sentence idea test, an effects-off test, a trope check and an artifact check.</p>
+    <figure>
+      <img src="assets/avoid.png" width="1020" height="530" loading="lazy" alt="Generic logos with gradients, a swoosh and a globe, each above the specific design for the same brief.">
+      <figcaption>Top: what generic prompts produce. Bottom: the specific design for the same brief.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>A real test with an image generator</h2>
+    <p>For a fictional band called Moth Radio, a plain prompt returned a moth with a Wi-Fi symbol. A prompt written the skill's way returned the requested idea, but it read as a butterfly and blurred below 96 px. The final master was rebuilt from geometry: the wings are a radio tuning dial and the body is its needle. It holds every shape from 64 px, and a simplified version works as a 24 px favicon.</p>
+    <figure>
+      <img src="assets/moth-radio-journey.png" width="1020" height="596" loading="lazy" alt="Three versions of the Moth Radio logo at equal weight: the naive prompt, the guided prompt and the rebuilt master.">
+    </figure>
+    <figure>
+      <img src="assets/moth-radio-kit.png" width="1200" height="427" loading="lazy" alt="Moth Radio lockup with its white-ink symbol, avatar, favicon and iOS app icon.">
+      <figcaption>Part of the generated kit: lockup, white-ink symbol, avatar at 150 and 48 px, favicon and iOS icon.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>The production kit</h2>
+    <table>
+      <tr><th>Folder</th><th>Contents</th></tr>
+      <tr><td>svg/</td><td>Full-color, black and white masters for the logo and the symbol</td></tr>
+      <tr><td>png/</td><td>Transparent PNGs at common sizes</td></tr>
+      <tr><td>web/</td><td>favicon.ico, icon.svg with dark-mode support, Apple touch icon, maskable PWA icons, web manifest and the &lt;head&gt; tags</td></tr>
+      <tr><td>app/</td><td>iOS App Store, Google Play and Android adaptive icons</td></tr>
+      <tr><td>social/</td><td>Circle-safe avatar and a 1200×630 link preview image</td></tr>
+      <tr><td>brand-guidelines.html</td><td>Versions, clear space, measured minimum sizes, colors with contrast ratios and misuse rules</td></tr>
+    </table>
+    <figure>
+      <img src="assets/brand-guidelines.png" width="900" height="1494" loading="lazy" alt="Generated brand guidelines page showing logo versions, clear space and minimum sizes." style="max-width:520px">
+    </figure>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p>In Claude Code, add the marketplace and install the plugin:</p>
+    <pre><code>/plugin marketplace add ShivaRajBadu/logo-maker
+/plugin install logo-maker@logo-maker</code></pre>
+    <p>For Codex, or to install the skill folder by hand, follow the <a href="https://github.com/ShivaRajBadu/logo-maker#install">install guide on GitHub</a>. The optional PNG, favicon and tracing helpers need Node.js 20.9 or later.</p>
+    <p>Then try a brief:</p>
+    <pre><code>Design a wordmark for Fold, a neighborhood bookbindery. Hide a folded page
+in one letter. Show three options at the same size and recommend one for a
+narrow book spine.</code></pre>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Is Logo Maker free?</summary><p>Yes. It is open source under the MIT license. You need Claude Code or Codex to run it.</p></details>
+    <details><summary>How does it avoid generic AI logos?</summary><p>Every concept must pass five tests before it is shown: a name swap, a one-sentence idea, effects off, no default industry tropes, and no generation artifacts. The rejected patterns are documented with before-and-after examples.</p></details>
+    <details><summary>What files does the production kit include?</summary><p>Color, black and white SVG masters, transparent PNGs, favicon.ico and icon.svg, Apple touch and PWA icons, iOS, Google Play and Android adaptive icons, an avatar, an Open Graph image, a brand guidelines page and a manifest with checksums.</p></details>
+    <details><summary>Can it turn a PNG logo into an SVG?</summary><p>Yes. The trace helper converts a flat PNG, JPEG or WebP logo into a flat-color SVG, snaps to exact brand colors, and reports how closely the vector matches the source.</p></details>
+  </section>
+</main>
+
+<footer>
+  Logo Maker by <a href="https://github.com/ShivaRajBadu">Shiva Raj Badu</a> · MIT license · <a href="https://github.com/ShivaRajBadu/logo-maker">Source on GitHub</a>. All example brands are fictional.
+</footer>
+</body>
+</html>

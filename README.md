@@ -1,10 +1,14 @@
-# Logo Maker for Claude Code and Codex
+# Logo Maker: AI Logo Design Skill for Claude Code and Codex
 
-Design an original logo, compare ideas fairly, and leave with files that work in production. Logo Maker is especially good at finding a picture inside a name. The two o’s in **pool** become swimming goggles. A seedling grows inside the O in **SPROUT**. Then it builds the whole kit: vector masters, favicons, app icons, social images and brand guidelines, each checked before it is written.
+[![Check](https://github.com/ShivaRajBadu/logo-maker/actions/workflows/check.yml/badge.svg)](https://github.com/ShivaRajBadu/logo-maker/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Website](https://img.shields.io/badge/website-logo--maker-4a6cf7.svg)](https://shivarajbadu.github.io/logo-maker/)
+
+Logo Maker is a free, open-source agent skill for AI logo design. Design an original logo, compare ideas fairly, and leave with files that work in production. Logo Maker is especially good at finding a picture inside a name. The two o’s in **pool** become swimming goggles. A seedling grows inside the O in **SPROUT**. Then it builds the whole brand kit: SVG logo masters, favicons, app icons, social images and brand guidelines, each checked before it is written.
 
 ![Six original designs. Top row shows pool, Nightjar and SPROUT. Bottom row shows Maison Vale, Fold and Switchback.](examples/gallery.png)
 
-[How it works](#how-it-works) · [Install](#install) · [Try it](#try-it) · [What it refuses to make](#what-it-refuses-to-make) · [Real test](#real-test-moth-radio) · [Production kit](#production-kit) · [Gallery](#gallery) · [Size tests](#size-tests) · [Tools](#tools) · [Development](#development)
+[How it works](#how-it-works) · [Install](#install) · [Try it](#try-it) · [What it refuses to make](#what-it-refuses-to-make) · [Real test](#real-test-moth-radio) · [Production kit](#production-kit) · [Gallery](#gallery) · [Size tests](#size-tests) · [Tools](#tools) · [Development](#development) · [License](#license)
 
 - **Start with a brief, a website, or an existing logo.** Give the exact name and the hardest place the logo has to work, from a book spine to a browser tab.
 - **Compare different ideas.** Ask for custom lettering, a monogram, a symbol, or an illustrated mascot. Options appear side by side at equal visual weight, with a recommendation for your use case.
@@ -29,9 +33,22 @@ Behind each step is a check rather than a judgment call:
 
 ## Install
 
+### Claude Code plugin (quickest)
+
+Run these in Claude Code:
+
+```text
+/plugin marketplace add ShivaRajBadu/logo-maker
+/plugin install logo-maker@logo-maker
+```
+
+The skill then appears as `/logo-maker:logo-maker`. The PNG, favicon and tracing helpers are optional. The first time one runs, it prints the one-line `npm install` it needs.
+
+### Copy the skill folder
+
 Download and unzip the repository, or clone it. Open a terminal in the folder containing [SKILL.md](SKILL.md). Run the block for your tool on macOS or Linux. Each block creates a new skill folder, stops if it already exists, and installs the helper packages.
 
-### Claude Code
+#### Claude Code
 
 ```sh
 mkdir -p "$HOME/.claude/skills" &&
@@ -42,7 +59,7 @@ npm install --prefix "$HOME/.claude/skills/logo-maker/scripts"
 
 Run `/skills` in Claude Code to check the installation. If Logo Maker is missing, run `/reload-skills`. Start a brief with `/logo-maker`.
 
-### Codex
+#### Codex
 
 ```sh
 mkdir -p "$HOME/.agents/skills" &&
@@ -251,8 +268,10 @@ The command writes `sprout-1280.png`, `sprout-120.png` and `proof.png` inside `s
 
 ```text
 SKILL.md              Skill entry point (name, description, workflow)
+.claude-plugin/       Claude Code plugin and marketplace manifests
 agents/openai.yaml    Codex display name, icon and default prompt
 assets/               The skill's own icon
+docs/                 Project website (GitHub Pages)
 references/           Guides loaded on demand
 templates/            Brief, concepts and handoff templates, plus the guidelines page
 scripts/              Node helpers, shared lib/, tests and outline.swift
@@ -261,4 +280,8 @@ examples/             Gallery artwork and README images
 
 `npm test --prefix scripts` runs every example through the helpers, builds and verifies a kit, traces a compressed test image, and checks the skill's frontmatter against the [Agent Skills specification](https://agentskills.io/specification) and every relative link. CI runs the same suite on each push.
 
-Tracing uses [Potrace](https://www.npmjs.com/package/potrace), which is licensed under GPL-2.0. It is installed as a separate npm dependency and not bundled in this repository. The Switchback lockup's lettering is Avenir Next Heavy converted to outlines for this fictional example. Check the license of any typeface before using it in a real logo.
+Tracing uses [Potrace](https://www.npmjs.com/package/potrace), which is licensed under GPL-2.0. It is installed as a separate npm dependency and not bundled in this repository. The Switchback lockup's lettering is Avenir Next Heavy converted to outlines for this fictional example, and the Moth Radio lockup uses Futura Bold. Check the license of any typeface before using it in a real logo.
+
+## License
+
+[MIT](LICENSE) © Shiva Raj Badu. You may use, modify and redistribute the skill, including commercially. Logos you create with it are yours. The example brands in `examples/` are fictional and are provided for demonstration.
