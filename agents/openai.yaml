@@ -1,3 +1,7 @@
 interface:
   display_name: "Logo Maker"
-  short_description: "Design original logos, wordmarks, and brand kits"
+  short_description: "Design original logos and production-ready brand kits"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon-large.png"
+  brand_color: "#4a6cf7"
+  default_prompt: "Use $logo-maker to design three logo concepts for my business, compare them at small sizes, and build a production kit for the one I choose."

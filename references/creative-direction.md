@@ -6,7 +6,7 @@ Use this guide to turn a brief into distinct designs. Start with a detail from t
 
 Start with one sentence a buyer could recognize. Extract an action, an object with a distinctive contour, and a result. For a book repair shop these might be **sew**, **a folded signature**, and **an unbroken spine**. Each suggests a different construction. A generic open book says little about repair.
 
-Ask what makes an idea specific. If changing the name and industry leaves the design equally plausible, look for a more particular behavior, shape or letter pair. Check for accidental initials, words and symbols in the gaps, including when the mark is reversed.
+Ask what makes an idea specific. If changing the name and industry leaves the design equally plausible, look for a more particular behavior, shape or letter pair. [Pitfalls](pitfalls.md) lists the clichés to avoid for each industry, with better directions. Check for accidental initials, words and symbols in the gaps, including when the mark is reversed.
 
 ## Build a double reading
 
@@ -47,7 +47,7 @@ For the woven label, compare A and C in solid thread at the same cap height. Dro
 
 ## Compare fairly
 
-Show options at equal apparent size, on the same neutral ground, with uncluttered margins and stable labels outside the marks. When construction adds value, show a thin grid or a before/after overlay in a separate view. Keep guides out of the master. Mockups can demonstrate one chosen direction afterward.
+Show options at equal apparent size, on the same neutral ground, with uncluttered margins and stable labels outside the marks. For SVG options, `compare.cjs` builds this sheet with equal ink area, a reversed one-ink row and a real small-size row (see [Production](production.md#compare-options)). When construction adds value, show a thin grid or a before/after overlay in a separate view. Keep guides out of the master. Mockups can demonstrate one chosen direction afterward.
 
 For a pencil study, use dark graphite or indigo on uncoated white paper. Draw light baselines, a few arcs that actually explain the curves, and directional hatching inside the main strokes. Leave plenty of white space between A, B and C. For a process sequence, show the plain word, the stroke that becomes an object, and the resolved single-ink mark at matching scale. Keep a clean export alongside any requested sketch presentation.
 

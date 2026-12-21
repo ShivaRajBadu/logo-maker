@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Logo Maker</title>
+  <path fill="#4a6cf7" d="M36 8H92L103 40C103 62 86 82 66.5 104V62.5A9 9 0 1 0 61.5 62.5V104C42 82 25 62 25 40Z"/>
+  <rect fill="#f25a38" x="28" y="112" width="72" height="8" rx="4"/>
+</svg>
